@@ -7,7 +7,7 @@ import org.springframework.stereotype.Component;
  */
 @Component
 public class JwtUtils {
-    @org.springframework.beans.factory.annotation.Value("${jwt.secret:404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970}")
+    @org.springframework.beans.factory.annotation.Value("${jwt.secret:}")
     private String jwtSecret;
 
     @org.springframework.beans.factory.annotation.Value("${jwt.expiration:86400000}")
@@ -15,8 +15,11 @@ public class JwtUtils {
 
     @jakarta.annotation.PostConstruct
     public void init() {
-        System.out.println(
-                "JwtUtils initialized with secret length: " + (jwtSecret != null ? jwtSecret.length() : "null"));
+        if (jwtSecret == null || jwtSecret.isBlank()) {
+            System.err.println("WARNING: jwt.secret (JWT_SECRET env var) is not configured.");
+        } else {
+            System.out.println("JwtUtils initialized.");
+        }
     }
 
     private java.security.Key getSignInKey() {

@@ -32,4 +32,19 @@ build/
 ### VS Code ###
 .vscode/
 
+# Environment & Local Secrets
+.env
+.env.*
+!.env.example
+application-local.properties
+application-local.yml
 
+# Logs & Temp Test Files
+*.log
+compile_log.txt
+response.json
+user_response.json
+test-notification.json
+
+# User Uploads
+uploads/

@@ -1,0 +1,12 @@
+# Copy to application-local.properties (ignored by Git) or set these as environment variables.
+
+PORT=8080
+MYSQL_URL=jdbc:mysql://localhost:3306/aimms_db?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+MYSQL_USER=root
+MYSQL_PASSWORD=your_mysql_password_here
+
+# Base64-encoded 256-bit secret key (e.g., generated via: openssl rand -base64 32)
+JWT_SECRET=your_base64_256bit_jwt_secret_here
+JWT_EXPIRATION=86400000
+
+MODEL_SERVICE_URL=http://localhost:8001
